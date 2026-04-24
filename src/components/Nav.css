@@ -1,0 +1,122 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(245, 239, 227, 0.82);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 72px;
+}
+
+/* Wordmark */
+.nav__mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--f-display);
+  color: var(--ink);
+  transition: color 0.3s var(--ease);
+}
+
+.nav__mark-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.nav__mark-sep {
+  color: var(--line);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.nav__mark-sub {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.nav__mark:hover {
+  color: var(--accent);
+}
+
+/* Links */
+.nav__links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 14px;
+  font-family: var(--f-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  border-radius: 999px;
+  transition: color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.nav__link-num {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  transition: color 0.25s var(--ease);
+}
+
+.nav__link:hover {
+  color: var(--accent);
+  background: rgba(196, 77, 46, 0.06);
+}
+
+.nav__link:hover .nav__link-num {
+  color: var(--accent);
+}
+
+.nav__link.is-active {
+  color: var(--ink);
+  background: var(--paper-deep);
+}
+
+.nav__link.is-active .nav__link-num {
+  color: var(--accent);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .nav__inner {
+    height: 64px;
+  }
+
+  .nav__mark-sep,
+  .nav__mark-sub {
+    display: none;
+  }
+
+  .nav__link {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .nav__link-num {
+    display: none;
+  }
+}

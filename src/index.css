@@ -1,0 +1,158 @@
+/* ============================================
+   Design tokens & reset
+   ============================================ */
+
+:root {
+  /* Palette — warm editorial */
+  --paper:      #F5EFE3;
+  --paper-warm: #EFE7D5;
+  --paper-deep: #E8DFC8;
+  --ink:        #1A1510;
+  --ink-soft:   #3A332A;
+  --muted:      #6B5D4A;
+  --line:       #CFC5B0;
+  --line-soft:  #DFD6BF;
+  --accent:     #C44D2E;
+  --accent-dim: #A43D22;
+
+  /* Type */
+  --f-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --f-body:    "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter:    clamp(20px, 4vw, 56px);
+  --ease:      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.55;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Subtle paper-grain — layered radial noise */
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(196, 77, 46, 0.025), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(107, 93, 74, 0.03), transparent 35%);
+  background-attachment: fixed;
+}
+
+/* SVG-based paper noise overlay, applied once at the root */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.102 0 0 0 0 0.082 0 0 0 0 0.063 0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Make sure content sits above the grain */
+#root {
+  position: relative;
+  z-index: 2;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* ============================================
+   Typography primitives
+   ============================================ */
+
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.display {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-variation-settings: "opsz" 144, "SOFT" 0;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.serif-italic {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "opsz" 48;
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+/* ============================================
+   Layout primitives
+   ============================================ */
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(56px, 9vw, 120px);
+}
+
+/* ============================================
+   Focus styles
+   ============================================ */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

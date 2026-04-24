@@ -1,0 +1,15 @@
+{
+  "short_name": "Kushpreet Singh",
+  "name": "Kushpreet Singh — Portfolio",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#F5EFE3",
+  "background_color": "#F5EFE3"
+}
